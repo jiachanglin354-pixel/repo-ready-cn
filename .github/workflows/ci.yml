@@ -23,7 +23,7 @@ jobs:
         env:
           PYTHONPATH: src
       - name: Audit this repository
-        run: python -m repo_ready_cn . --lang en --fail-below 100
-        env:
-          PYTHONPATH: src
-
+        uses: ./
+        with:
+          language: en
+          fail-below: "100"

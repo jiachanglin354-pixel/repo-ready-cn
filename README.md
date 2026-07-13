@@ -63,6 +63,30 @@ Machine-readable output:
 repo-ready . --format json
 ```
 
+## GitHub Action
+
+Any public repository can run RepoReady CN without installing a package:
+
+```yaml
+name: Repository readiness
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jiachanglin354-pixel/repo-ready-cn@v0.1.0
+        with:
+          language: en
+          fail-below: "80"
+```
+
+The action runs locally inside GitHub Actions. It does not upload repository contents to another service.
+
 ## Scoring philosophy
 
 The score measures repository readiness, not project quality, security, popularity, or eligibility for any funding program. A perfect score means the expected files and automation are present; maintainers must still keep their contents accurate and respond to their community.

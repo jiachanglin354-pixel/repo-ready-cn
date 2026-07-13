@@ -18,4 +18,4 @@ All notable user-visible changes are documented here.
 - JSON output for automation
 - Eleven repository-readiness checks with a 100-point score
 - Configurable failure threshold for continuous integration
-
+- Reusable composite GitHub Action for auditing other public repositories

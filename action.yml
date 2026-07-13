@@ -1,0 +1,38 @@
+name: RepoReady CN
+description: Audit open-source repository readiness with bilingual, dependency-free checks.
+author: jiachanglin354-pixel
+
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  path:
+    description: Repository directory to audit
+    required: false
+    default: .
+  language:
+    description: Text report language, en or zh
+    required: false
+    default: en
+  fail-below:
+    description: Fail the workflow when the score is below this value
+    required: false
+    default: "80"
+
+runs:
+  using: composite
+  steps:
+    - name: Run RepoReady CN audit
+      shell: bash
+      env:
+        REPO_READY_PATH: ${{ inputs.path }}
+        REPO_READY_LANGUAGE: ${{ inputs.language }}
+        REPO_READY_FAIL_BELOW: ${{ inputs.fail-below }}
+        REPO_READY_ACTION_PATH: ${{ github.action_path }}
+      run: >-
+        PYTHONPATH="$REPO_READY_ACTION_PATH/src"
+        python -m repo_ready_cn "$REPO_READY_PATH"
+        --lang "$REPO_READY_LANGUAGE"
+        --fail-below "$REPO_READY_FAIL_BELOW"
+

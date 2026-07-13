@@ -64,6 +64,12 @@ class AuditTests(unittest.TestCase):
         payload = json.loads(completed.stdout)
         self.assertEqual(payload["score"], 100)
 
+    def test_github_action_manifest_exposes_stable_inputs(self) -> None:
+        manifest = (ROOT / "action.yml").read_text(encoding="utf-8")
+        self.assertIn("using: composite", manifest)
+        self.assertIn("fail-below:", manifest)
+        self.assertIn("github.action_path", manifest)
+
 
 if __name__ == "__main__":
     unittest.main()
